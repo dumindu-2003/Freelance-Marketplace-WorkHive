@@ -1,289 +1,158 @@
-# 🚀 WorkHive - Freelance Marketplace
+# WorkHive — Freelance Marketplace
 
-WorkHive is a modern full-stack freelance marketplace built using the MERN Stack. It connects clients and freelancers on a single platform where users can post gigs, hire professionals, communicate in real time, make secure payments, and manage projects efficiently.
+**Connect. Hire. Grow.**
 
-Inspired by platforms like Fiverr and Upwork, WorkHive provides a complete marketplace experience with authentication, order management, reviews, notifications, and an admin dashboard.
-
----
-
-## 📸 Preview
-
-> Screenshots will be added soon.
+WorkHive is a production-ready MERN freelance marketplace with premium UI, real-time chat, Stripe payments, role-based dashboards, and an admin panel.
 
 ---
 
-# ✨ Features
+## Features
 
-## 👤 Authentication & Authorization
-- JWT Authentication
-- Secure Login & Registration
-- Role-Based Access Control
-- Buyer & Seller Accounts
-- Password Encryption
-- Protected Routes
-
----
-
-## 💼 Gig Management
-- Create New Gigs
-- Edit/Delete Gigs
-- Upload Gig Images
-- Pricing Packages
-- Categories & Skills
-- Search & Filtering
-- Featured Gigs
+- JWT authentication with client, freelancer, and admin roles
+- Marketplace with search, filters, sorting, and favorites
+- Gig management with multi-tier packages
+- Order lifecycle with deliveries, revisions, and reviews
+- Real-time messaging (Socket.io) with typing and seen status
+- Stripe Checkout (demo mode when keys are not configured)
+- Notifications with live updates
+- Client, freelancer, and admin dashboards with analytics
+- Dark mode, responsive layout, accessible forms
 
 ---
 
-## 🔍 Marketplace
-- Browse Freelancers
-- Browse Services
-- Advanced Search
-- Category Filtering
-- Sorting Options
-- Pagination
+## Tech Stack
+
+| Layer | Stack |
+|-------|--------|
+| Frontend | React (Vite), Tailwind CSS, React Router, Axios, Framer Motion, Socket.io Client |
+| Backend | Node.js, Express, MongoDB, Mongoose, JWT, Socket.io, Stripe, Cloudinary |
+| UI | Plus Jakarta Sans + Sora, Lucide icons, Recharts |
 
 ---
 
-## 📦 Order Management
-- Place Orders
-- Order Tracking
-- Order Status Updates
-- Order History
-- Cancel Orders
-- Complete Orders
-
----
-
-## ⭐ Reviews & Ratings
-- Rate Freelancers
-- Client Reviews
-- Average Ratings
-- Review History
-
----
-
-## 💬 Real-Time Chat
-- Instant Messaging
-- Socket.io Integration
-- Conversation History
-- Online Status
-- Message Notifications
-
----
-
-## 💳 Payment System
-- Stripe Payment Gateway
-- Secure Checkout
-- Payment History
-- Order Confirmation
-
----
-
-## 🔔 Notifications
-- Real-Time Notifications
-- Order Updates
-- New Messages
-- Payment Notifications
-- Review Notifications
-
----
-
-## 👨‍💼 User Profile
-- Profile Management
-- Profile Picture Upload
-- Portfolio Section
-- Skills
-- Experience
-- Contact Information
-
----
-
-## 🛠 Admin Dashboard
-- Dashboard Overview
-- User Management
-- Gig Management
-- Order Monitoring
-- Analytics
-- Reports
-- Platform Statistics
-
----
-
-# 🏗 Tech Stack
-
-## Frontend
-- React.js
-- Tailwind CSS
-- React Router
-- Axios
-- Context API
-
-## Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JWT Authentication
-- bcrypt
-- Socket.io
-- Cloudinary
-- Stripe
-
----
-
-# 📂 Project Structure
+## Project Structure
 
 ```
-WorkHive
-│
-├── client
-│   ├── src
-│   ├── components
-│   ├── pages
-│   ├── hooks
-│   ├── services
-│   └── assets
-│
-├── server
-│   ├── controllers
-│   ├── routes
-│   ├── middleware
-│   ├── models
-│   ├── config
-│   ├── sockets
-│   └── utils
-│
-└── README.md
+WorkHive/
+├── frontend/               # React frontend
+│   └── src/
+│       ├── components/     # UI, layouts, cards
+│       ├── context/        # Auth, theme, socket, notifications
+│       ├── pages/          # Landing, auth, marketplace, dashboards
+│       ├── services/       # API clients
+│       ├── hooks/
+│       └── utils/
+└── backend/                # Express API
+    ├── controllers/
+    ├── models/
+    ├── routes/
+    ├── middleware/
+    ├── socket/
+    ├── services/
+    ├── validators/
+    ├── config/
+    └── seed/
 ```
 
 ---
 
-# 📦 Installation
+## Getting Started
 
-## Clone the Repository
+### Prerequisites
+
+- Node.js 18+
+- MongoDB Atlas or local MongoDB
+
+### 1. Install dependencies
 
 ```bash
-git clone https://github.com/dumindu-2003/Freelance-Marketplace-WorkHive.git
-```
+cd backend
+npm install
 
----
-
-## Install Dependencies
-
-### Client
-
-```bash
-cd client
+cd ../frontend
 npm install
 ```
 
-### Server
+### 2. Configure environment
 
-```bash
-cd server
-npm install
-```
-
----
-
-## Environment Variables
-
-Create a `.env` file inside the server folder.
+`backend/.env` is already prepared with:
 
 ```env
 PORT=5000
-
-MONGO_URI=
-
-JWT_SECRET=
-
-CLOUDINARY_CLOUD_NAME=
-
-CLOUDINARY_API_KEY=
-
-CLOUDINARY_API_SECRET=
-
-STRIPE_SECRET_KEY=
+CLIENT_URL=http://localhost:5173
+MONGO_URI=mongodb+srv://...
+JWT_SECRET=...
 ```
 
----
+Optional: set real `CLOUDINARY_*` and `STRIPE_SECRET_KEY` values. Without them, local uploads and demo payments still work.
 
-## Run the Application
+`frontend/.env`:
 
-### Backend
+```env
+VITE_API_URL=/api
+VITE_SOCKET_URL=http://localhost:5000
+```
+
+### 3. Seed the database
 
 ```bash
+cd backend
+npm run seed
+```
+
+### 4. Run the app
+
+Terminal 1:
+
+```bash
+cd backend
 npm run dev
 ```
 
-### Frontend
+Terminal 2:
 
 ```bash
+cd frontend
 npm run dev
 ```
 
----
-
-# 🎯 Future Improvements
-
-- AI Gig Recommendation
-- AI Proposal Generator
-- Video Calling
-- Freelancer Verification
-- Wallet System
-- Withdrawal Requests
-- Email Notifications
-- Two-Factor Authentication
-- Dark Mode
-- Mobile App
+Open [http://localhost:5173](http://localhost:5173)
 
 ---
 
-# 📈 Learning Outcomes
+## Demo Accounts
 
-This project demonstrates practical implementation of:
-
-- Full-Stack MERN Development
-- REST API Development
-- JWT Authentication
-- Role-Based Authorization
-- Real-Time Communication
-- Payment Gateway Integration
-- Image Upload Handling
-- MongoDB Database Design
-- Responsive UI Design
-- State Management
-- Secure Backend Development
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@workhive.com | Admin123! |
+| Client | client1@workhive.com | Client123! |
+| Freelancer | alex.rivera@workhive.com | Freelancer123! |
+| Freelancer | maya.chen@workhive.com | Freelancer123! |
 
 ---
 
-# 🤝 Contributing
+## API Overview
 
-Contributions are welcome!
-
-1. Fork the repository
-2. Create your feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
+| Prefix | Purpose |
+|--------|---------|
+| `/api/auth` | Register, login, me |
+| `/api/users` | Profiles, freelancers, dashboard |
+| `/api/gigs` | Marketplace gigs CRUD |
+| `/api/orders` | Orders & status |
+| `/api/reviews` | Ratings |
+| `/api/chat` | Conversations & messages |
+| `/api/notifications` | In-app alerts |
+| `/api/payments` | Stripe / demo checkout |
+| `/api/categories` | Categories |
+| `/api/admin` | Admin analytics & moderation |
+| `/api/upload` | Image uploads |
 
 ---
 
-# 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-# 👨‍💻 Author
+## Author
 
 **Dumindu Liyanaarachchi**
 
-BSc (Hons) in Information Technology
-
-Passionate Full-Stack MERN Developer
-
 ---
 
-⭐ If you like this project, don't forget to star the repository!
+MIT License
