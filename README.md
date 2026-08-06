@@ -164,7 +164,7 @@ WorkHive
 ## Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/workhive.git
+git clone https://github.com/dumindu-2003/Freelance-Marketplace-WorkHive.git
 ```
 
 ---
